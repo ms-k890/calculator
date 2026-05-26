@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MS Kim - Final Calculator</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 20px; background-color: #fff; }
+        .calc-container { background-color: #e6dcfd; border: 1px solid #ccc; padding: 15px; border-radius: 5px; box-shadow: 2px 2px 10px rgba(0,0,0,0.1); }
+        #display { background-color: #fff; border: 1px solid #bbb; height: 50px; text-align: right; font-size: 32px; padding: 10px; margin-bottom: 15px; display: flex; align-items: center; justify-content: flex-end; }
+        table { border-collapse: separate; border-spacing: 4px; width: auto; }
+        td { width: 60px; height: 55px; border: 1px solid #c6c6c6; text-align: center; background: #fff; padding: 0; }
+
+        button { width: 100%; height: 100%; border: none; background: none; font-weight: bold; font-size: 18px; cursor: pointer; transition: 0.1s; }
+        button:active { background-color: #ddd !important; transform: scale(0.95); }
+        
+        .purple { background-color:#c8aafd; }
+        .purple button:active { background-color: #995eff !important; }
+        .pink { background-color: #e7d1f0; }
+        .pink button:active { background-color: #cdadda !important;}
+        .footer-links { text-align: center; margin-top: 15px; font-size: 12px; }
+
+        @media (max-width:360px){ .empty-msg { display: block; color: red; font-weight: bold; } .vertical, .horizontal { display: none; } }
+        @media (min-width: 361px) and (max-width: 540px){ .empty-msg { display: none; } .vertical { display: block; } .horizontal { display: none; } }
+        @media (min-width:541px){ .empty-msg { display: none; } .vertical { display: none; } .horizontal { display: block; } }
+    </style>
+</head>
+<body>
+
+    <div class="empty-msg" style="display:none;"><p>화면 폭이 너무 좁습니다.</p></div>
+
+    <div class="vertical">
+        <p>■ 세로 모드:</p>
+        <div class="calc-container">
+            <div id="display"><span class="display_screen">0</span></div>
+            <table>
+                <tr>
+                    <td class="pink"><button>Back</button></td>
+                    <td class="pink"><button>1/x</button></td>
+                    <td class="pink"><button>exp</button></td>
+                    <td class="pink"><button>log</button></td>
+                </tr>
+                <tr>
+                    <td class="pink"><button>CE</button></td>
+                    <td class="pink"><button>√x</button></td>
+                    <td class="pink"><button>%</button></td>
+                    <td class="purple"><button>÷</button></td>
+                </tr>
+                <tr>
+                    <td><button>7</button></td>
+                    <td><button>8</button></td>
+                    <td><button>9</button></td>
+                    <td class="purple"><button>×</button></td>
+                </tr>
+                <tr>
+                    <td><button>4</button></td>
+                    <td><button>5</button></td>
+                    <td><button>6</button></td>
+                    <td class="purple"><button>-</button></td>
+                </tr>
+                <tr>
+                    <td><button>1</button></td>
+                    <td><button>2</button></td>
+                    <td><button>3</button></td>
+                    <td class="purple"><button>+</button></td>
+                </tr>
+                <tr>
+                    <td><button>0</button></td>
+                    <td><button>.</button></td>
+                    <td><button>+/-</button></td>
+                    <td class="purple"><button>=</button></td>
+                </tr>
+                <tr>
+                    <td class="pink"><button>π</button></td>
+                    <td class="pink"><button>x²</button></td>
+                    <td class="pink"><button>R2</button></td>
+                    <td class="pink"><button>R0</button></td>
+                </tr>
+            </table>
+            <div class="footer-links">©20253495 Minseo Kim <b>Soup</b></div>
+        </div>
+    </div>
+
+    <div class="horizontal">
+        <p>■ 가로 모드:</p>
+        <div class="calc-container">
+            <div id="display"><span class="display_screen">0</span></div>
+            <table>
+                <tr>
+                    <td class="pink"><button>Back</button></td>
+                    <td class="pink"><button>1/x</button></td>
+                    <td><button>7</button></td>
+                    <td><button>8</button></td>
+                    <td><button>9</button></td>
+                    <td class="purple"><button>÷</button></td>
+                    <td class="pink"><button>R2</button></td>
+                </tr>
+                <tr>
+                    <td class="pink"><button>exp</button></td>
+                    <td class="pink"><button>log</button></td>
+                    <td><button>4</button></td>
+                    <td><button>5</button></td>
+                    <td><button>6</button></td>
+                    <td class="purple"><button>×</button></td>
+                    <td class="pink"><button>R0</button></td>
+                </tr>
+                <tr>
+                    <td class="pink"><button>π</button></td>
+                    <td class="pink"><button>x²</button></td>
+                    <td><button>1</button></td>
+                    <td><button>2</button></td>
+                    <td><button>3</button></td>
+                    <td class="purple"><button>-</button></td>
+                    <td class="pink"><button>CE</button></td>
+                </tr>
+                <tr>
+                    <td class="pink"><button>√x</button></td>
+                    <td class="pink"><button>%</button></td>
+                    <td><button>0</button></td>
+                    <td><button>.</button></td>
+                    <td><button>+/-</button></td>
+                    <td class="purple"><button>+</button></td>
+                    <td class="purple"><button>=</button></td>
+                </tr>
+            </table>
+            <div class="footer-links">©20253495 Minseo Kim <b>Soup</b></div>
+        </div>
+    </div>
+
+    <script>
+        let curValue = 0;
+        let operator = '';
+        let isNewInput = false;
+
+        function updateUI(val) {
+            const screens = document.querySelectorAll('.display_screen');
+            screens.forEach(s => s.innerHTML = val);
+        }
+
+        window.onload = function() {
+            const allButtons = document.querySelectorAll('button');
+            allButtons.forEach(btn => {
+                btn.addEventListener('click', function(){
+                    handleInput(this.innerText);
+                });
+            });
+        };
+
+        function handleInput(val){ 
+            let display = document.querySelector('.display_screen');
+            let currentText = display.innerHTML;
+            let currentNum = parseFloat(currentText);
+
+            if (!isNaN(val) || val === '.'){
+                if(currentText === '0' || isNewInput) {
+                    updateUI(val);
+                    isNewInput = false;
+                } else {
+                    if (val === '.' && currentText.includes('.')) return;
+                    updateUI(currentText + val);
+                }
+            }
+            else if (['+', '-', '×', '÷'].includes(val)) {
+                curValue = currentNum;
+                const opMap = {'+': '+', '-': '-', '×': '*', '÷': '/'};
+                operator = opMap[val];
+                isNewInput = true;
+            } 
+            else if (val === '=') {
+                let res = 0;
+                if (operator === '+') res = curValue + currentNum; 
+                else if (operator === '-') res = curValue - currentNum;
+                else if (operator === '*') res = curValue * currentNum;
+                else if (operator === '/') res = curValue / (currentNum !== 0 ? currentNum : 1);
+                else res = currentNum;
+                updateUI(res);
+                operator = '';
+                isNewInput = true;
+            }
+            else {
+                switch(val) {
+                    case 'CE': curValue = 0; operator = ''; updateUI('0'); break;
+                    case 'Back': 
+                        updateUI(currentText.length <= 1 || currentText === '0' ? '0' : currentText.slice(0, -1));
+                        break;
+                    case '1/x': updateUI(currentNum !== 0 ? 1 / currentNum : 'Error'); isNewInput = true; break;
+                    case 'exp': updateUI(Math.exp(currentNum)); isNewInput = true; break;
+                    case 'log': updateUI(Math.log10(currentNum)); isNewInput = true; break;
+                    case '√x': updateUI(Math.sqrt(currentNum)); isNewInput = true; break;
+                    case 'x²': updateUI(currentNum * currentNum); isNewInput = true; break;
+                    case '%': updateUI(currentNum / 100); isNewInput = true; break;
+                    case '+/-': updateUI(currentNum * -1); break;
+                    case 'π': updateUI(Math.PI.toFixed(8)); isNewInput = true; break;
+                    case 'R2': updateUI(currentNum.toFixed(2)); isNewInput = true; break;
+                    case 'R0': updateUI(Math.round(currentNum)); isNewInput = true; break;
+                }
+            }
+        }
+    </script>
+
+    <div style="width: 100%; max-width: 400px; margin-top: 20px; padding: 15px; background: #f9f9f9; border: 1px solid #eee; font-size: 13px; line-height: 1.6; color: #555;">
+        <strong style="display: block; margin-bottom: 8px; color: #333;">[ 추가 기능 상세 설명 ]</strong>
+        <b>1. Back (입력 값 수정):</b> 숫자를 입력하다가 실수했을 때 전체를 다 지울 필요 없이 마지막 숫자만 하나씩 지워주는 기능입니다.<br><br>
+        <b>2. 1/x (역수 계산):</b> 1을 현재 숫자로 나눈 값을 계산합니다.<br><br>
+        <b>3. exp (지수 함수 계산):</b> 자연 상수 e의 거듭제곱 값을 계산합니다.<br><br>
+        <b>4. log (상용 로그 계산):</b> 밑이 10인 로그 값을 찾아줍니다.
+    </div>
+</body>
+</html>
